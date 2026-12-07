@@ -3,26 +3,22 @@ name = "house-price-mlops"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-authors = [
-    { name = "TykoNa", email = "vdmrkv@proton.me" }
-]
+authors = [{ name = "TykoNa", email = "vdmrkv@proton.me" }]
 requires-python = ">=3.15"
 dependencies = [
-    "fastapi>=0.162.4",
+    "fastapi[standard]>=0.162.4",
     "joblib>=1.6.0",
     "numpy>=2.5.4",
     "pandas>=3.1.1",
     "pydantic>=2.14.3",
+    "python-multipart>=0.0.34",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.9.1",
     "uvicorn[standard]>=0.54.0",
 ]
 
 [tool.pyrefly]
-project-includes = [
-    "**/*.py*",
-    "**/*.ipynb",
-]
+project-includes = ["**/*.py*"]
 
 [project.scripts]
 house-price-mlops = "house_price_mlops:main"
@@ -34,6 +30,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
+    "pyrefly>=1.5.2",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
     "ruff>=0.17.4",

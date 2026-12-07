@@ -1,0 +1,47 @@
+
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+	
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.15"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with: 
+          version: 0.13.5
+
+      - name: Install dependencies
+        run: uv sync --locked --all-extras --dev
+
+      - name: Ruff
+        run: uv run ruff check .
+
+      - name: Pyrefly
+        run: uv run pyrefly check
+
+      - name: Pytest
+        run: |
+          uv run pytest \
+            --doctest-modules tests src \
+            --junitxml=junit/test-results.xml \
+            --cov=house_price_mlops \
+            --cov-report=xml \
+            --cov-report=html
