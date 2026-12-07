@@ -7,3 +7,7 @@ fix-lint:
 # test
 tests: 
 	uv run pytest -v tests/
+
+# run 
+run-server: 
+	uvicorn api.main:app --reload --port 8000
